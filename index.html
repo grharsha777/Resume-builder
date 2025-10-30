@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harsha Builder – Advanced AI Resume Builder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app flex">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar flex flex-col">
+      <div class="sidebar__logo flex items-center justify-center py-16">
+        <h2>Harsha Builder</h2>
+      </div>
+      <nav class="sidebar__nav flex flex-col gap-8 px-16">
+        <button class="nav-btn btn btn--outline" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn btn btn--outline" data-section="templates">Templates</button>
+        <button id="createResumeBtn" class="btn btn--primary">Create Resume</button>
+        <hr />
+        <button id="themeToggle" class="btn btn--secondary btn--sm mt-8">Toggle Theme</button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main" class="main flex-1 p-16 overflow-auto">
+      <!-- DASHBOARD -->
+      <section id="dashboardSection" class="section">
+        <h1>Dashboard</h1>
+        <!-- Quick Stats -->
+        <div class="stats flex gap-16 mt-8">
+          <div class="card stat-card flex-1 text-center">
+            <div class="card__body">
+              <h3>Total Views</h3>
+              <p id="statViews" class="stat-number">0</p>
+            </div>
+          </div>
+          <div class="card stat-card flex-1 text-center">
+            <div class="card__body">
+              <h3>Total Downloads</h3>
+              <p id="statDownloads" class="stat-number">0</p>
+            </div>
+          </div>
+          <div class="card stat-card flex-1 text-center">
+            <div class="card__body">
+              <h3>Avg ATS Score</h3>
+              <p id="statAts" class="stat-number">0</p>
+            </div>
+          </div>
+        </div>
+        <!-- ATS Trend Chart -->
+        <div class="card mt-8">
+          <div class="card__body">
+            <h3 class="mb-8">ATS Score Trend</h3>
+            <div class="chart-container" style="height: 240px;">
+              <canvas id="atsTrendChart"></canvas>
+            </div>
+          </div>
+        </div>
+        <!-- Recent Resumes -->
+        <h2 class="mt-16 mb-8">Recent Resumes</h2>
+        <div id="resumeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-16">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+
+      <!-- TEMPLATE GALLERY -->
+      <section id="templatesSection" class="section hidden">
+        <h1>Templates</h1>
+        <input id="templateSearch" type="search" class="form-control mt-8" placeholder="Search templates..." />
+        <div id="templateGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-16 mt-8">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+
+      <!-- BUILDER -->
+      <section id="builderSection" class="section hidden">
+        <div class="builder-header flex justify-between items-center mb-16">
+          <h1 id="builderTitle">New Resume</h1>
+          <button id="backToDashboard" class="btn btn--secondary">Back to Dashboard</button>
+        </div>
+        <div class="builder-container flex gap-16">
+          <!-- Editor Panel -->
+         <button id="calculateAtsBtn" class="btn btn--primary mt-8">Calculate ATS Score</button>
+<div id="atsStatus" class="status status--info mt-8 hidden"></div>
+
+<!-- Save Resume Button -->
+<button id="saveResumeBtn" class="btn btn--success mt-8">💾 Save Resume</button>
+
+
+          <div id="editorPanel" class="editor flex-1 flex-col gap-16 overflow-auto" style="max-width: 420px;">
+            <div class="form-group">
+              <label class="form-label" for="fullName">Full Name</label>
+              <input id="fullName" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email</label>
+              <input id="email" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone</label>
+              <input id="phone" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="summary">Professional Summary</label>
+              <textarea id="summary" rows="4" class="form-control"></textarea>
+              <button id="generateSummaryBtn" class="btn btn--outline btn--sm mt-8">AI Generate Summary</button>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="skills">Skills (comma separated)</label>
+              <input id="skills" class="form-control" />
+            </div>
+            <button id="calculateAtsBtn" class="btn btn--primary mt-8">Calculate ATS Score</button>
+            <div id="atsStatus" class="status status--info mt-8 hidden"></div>
+          </div>
+          <!-- Preview Panel -->
+          <div id="previewPanel" class="preview flex-1 overflow-auto">
+            <div class="card resume-preview">
+              <div class="card__body" id="previewContent"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Architecture Illustration -->
+  <section class="container mt-32">
+    <h2 class="mb-8">Application Architecture</h2>
+    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/bc43a69ba7c8be9786459508b461863e/d4372efd-0261-420c-8cd7-3ac53dd8adac/4e151531.png" alt="Advanced Resume Builder Application Architecture" style="max-width:100%; border-radius:8px;" />
+  </section>
+
+  <!-- Libraries & App Script -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="app.js"></script>
+</body>
+</html>
